@@ -49,7 +49,7 @@ body {
 .brand {
     font-size: 29px;
     font-weight: 900;
-    background: linear-gradient(90deg, #22d3ee, #a78bfa, #f472b6);
+    background: linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);
     -webkit-background-clip: text;
     color: transparent;
 }
@@ -76,7 +76,8 @@ button {
     transition: .25s;
 }
 
-.menu button:hover, .menu button.active {
+.menu button:hover,
+.menu button.active {
     background: #8b5cf633;
     color: var(--text);
 }
@@ -119,7 +120,7 @@ button {
     background:
         radial-gradient(circle at 90% 10%, #22d3ee88, transparent 38%),
         radial-gradient(circle at 85% 100%, #ec489977, transparent 40%),
-        linear-gradient(135deg, #181c53, #5925a7, #153e78);
+        linear-gradient(135deg,#181c53,#5925a7,#153e78);
     color: white;
 }
 
@@ -131,7 +132,7 @@ button {
 }
 
 .hero h1 {
-    font-size: clamp(32px, 5vw, 62px);
+    font-size: clamp(32px,5vw,62px);
     line-height: 1.05;
     max-width: 780px;
     margin: 25px 0;
@@ -156,7 +157,7 @@ button {
 
 .stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 15px;
     margin: 25px 0 40px;
 }
@@ -174,9 +175,9 @@ button {
     margin-bottom: 8px;
 }
 
-.stat:nth-child(1) strong { color: #22d3ee; }
-.stat:nth-child(2) strong { color: #a78bfa; }
-.stat:nth-child(3) strong { color: #34d399; }
+.stat:nth-child(1) strong {color:#22d3ee;}
+.stat:nth-child(2) strong {color:#a78bfa;}
+.stat:nth-child(3) strong {color:#34d399;}
 
 .stat span {
     color: var(--muted);
@@ -184,7 +185,7 @@ button {
 
 #cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    grid-template-columns: repeat(auto-fit,minmax(270px,1fr));
     gap: 20px;
 }
 
@@ -212,7 +213,7 @@ button {
 .card:hover {
     transform: translateY(-7px);
     border-color: var(--accent);
-    box-shadow: 0 10px 30px var(--accent)33;
+    box-shadow: 0 10px 30px color-mix(in srgb,var(--accent) 20%,transparent);
 }
 
 .card-top {
@@ -245,7 +246,7 @@ button {
 
 .tag {
     display: inline-block;
-    background: color-mix(in srgb, var(--accent) 18%, transparent);
+    background: color-mix(in srgb,var(--accent) 18%,transparent);
     color: var(--text);
     padding: 7px 13px;
     border-radius: 20px;
@@ -260,7 +261,7 @@ button {
 
 .details {
     background: var(--accent);
-    color: #fff;
+    color: white;
     font-weight: bold;
     width: 100%;
     padding: 13px;
@@ -273,6 +274,13 @@ button {
     background: var(--panel);
     border: 1px solid var(--border);
     line-height: 1.8;
+}
+
+.university {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 2;
+    color: var(--text);
 }
 
 dialog {
@@ -308,11 +316,11 @@ footer {
 }
 
 @keyframes appear {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {opacity:0;transform:translateY(18px);}
+    to {opacity:1;transform:translateY(0);}
 }
 
-@media(max-width: 750px) {
+@media(max-width:750px) {
     .sidebar {
         position: relative;
         width: 100%;
@@ -348,8 +356,11 @@ footer {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    * { animation: none !important; transition: none !important; }
+@media(prefers-reduced-motion:reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
 }
 </style>
 </head>
@@ -359,6 +370,7 @@ footer {
 <aside class="sidebar">
 
     <div class="brand">✦ TechVerse</div>
+
     <p>DIGITAL SOFTWARE PORTFOLIO</p>
 
     <hr style="border:0;border-top:1px solid var(--border)">
@@ -369,7 +381,7 @@ footer {
 
     <hr style="border:0;border-top:1px solid var(--border)">
 
-    <p>Valiyev Baxtiyorjon<br>SamDU · 308-guruh</p>
+    <p>VALIYEV BAXTIYORJON<br>SAMDU · 308-GURUH</p>
 
 </aside>
 
@@ -381,19 +393,23 @@ footer {
     </div>
 
     <section class="hero">
+
         <small>✦ DIGITAL FUTURE</small>
 
         <h1>Texnologiyalar olamini kashf eting.</h1>
 
         <p>
-            Turli sohalardagi zamonaviy dasturlar, ularning
-            imkoniyatlari va amaliy qo‘llanilishi bir platformada.
+            Turli sohalardagi zamonaviy dasturlar,
+            ularning imkoniyatlari va amaliy
+            qo‘llanilishi bir platformada.
         </p>
 
         <a href="#catalog">Katalogni o‘rganish</a>
+
     </section>
 
     <div class="stats">
+
         <div class="stat">
             <strong>14</strong>
             <span>Dasturiy vosita</span>
@@ -408,38 +424,56 @@ footer {
             <strong id="savedCount">0</strong>
             <span>Sevimli dasturlar</span>
         </div>
+
     </div>
 
     <section id="catalog">
+
         <h2 id="heading">Barcha dasturlar</h2>
+
         <p id="count" style="color:var(--muted)"></p>
+
         <div id="cards"></div>
+
     </section>
 
     <section class="about">
+
         <h2>👨‍💻 Loyiha muallifi</h2>
-        <h3>Valiyev Baxtiyorjon</h3>
 
-        <p>
-            Samarqand davlat universiteti<br>
-            Dasturiy injiniring yo‘nalishi<br>
-            308-guruh
+        <h3>VALIYEV BAXTIYORJON</h3>
+
+        <p class="university">
+            SAMARQAND DAVLAT UNIVERSITETI<br>
+            SUN’IY INTELLEKT VA RAQAMLI TEXNOLOGIYALAR INSTITUTI<br>
+            DASTURIY INJINIRING YO‘NALISHI<br>
+            308-GURUH TALABASI
         </p>
 
         <p>
-            Loyiha turli sohalarda qo‘llaniladigan dasturlarni
-            bir platformada jamlash va ularning imkoniyatlarini
-            namoyish etishga bag‘ishlangan.
+            Loyiha turli sohalarda qo‘llaniladigan
+            dasturlarni bir platformada jamlash va
+            ularning imkoniyatlarini namoyish etishga
+            bag‘ishlangan.
         </p>
+
     </section>
 
-    <footer>© 2026 TechVerse · Valiyev Baxtiyorjon</footer>
+    <footer>
+        © 2026 TechVerse · Valiyev Baxtiyorjon
+    </footer>
 
 </main>
 
 <dialog id="modal">
-    <button class="close" onclick="document.getElementById('modal').close()">✕</button>
+
+    <button class="close"
+        onclick="document.getElementById('modal').close()">
+        ✕
+    </button>
+
     <div id="modalContent"></div>
+
 </dialog>
 
 <script>
@@ -465,20 +499,77 @@ const icons = {
 };
 
 const programs = [
-    ["Moodle","Ta’lim","M","Onlayn ta’lim platformasi.","Kurslar, testlar va baholash.","https://moodle.org"],
-    ["Google Classroom","Ta’lim","GC","Raqamli sinfxona.","Topshiriqlarni boshqarish.","https://classroom.google.com"],
-    ["Visual Studio","Dasturlash","VS","Professional dasturlash muhiti.","C++ va C# loyihalarini yaratish.","https://visualstudio.microsoft.com"],
-    ["PyCharm","Dasturlash","PC","Python dasturlash muhiti.","Python kodlarini tahrirlash va sinash.","https://jetbrains.com/pycharm"],
-    ["Excel","Iqtisodiyot","X","Elektron jadvallar dasturi.","Moliyaviy hisob-kitoblar.","https://microsoft.com"],
-    ["1C","Iqtisodiyot","1C","Buxgalteriya dasturi.","Korxona hisobini yuritish.","https://1c.com"],
-    ["Photoshop","Dizayn","Ps","Grafik tasvirlar muharriri.","Fotosurat va bannerlar yaratish.","https://adobe.com"],
-    ["CorelDRAW","Dizayn","CD","Vektorli grafika dasturi.","Logotip va reklama loyihalash.","https://coreldraw.com"],
-    ["AutoCAD","Muhandislik","A","Texnik loyihalash dasturi.","Bino chizmalarini yaratish.","https://autodesk.com"],
-    ["SolidWorks","Muhandislik","SW","3D loyihalash tizimi.","Mexanik detallarni loyihalash.","https://solidworks.com"],
-    ["MATLAB","Modellashtirish","M","Matematik hisoblash muhiti.","Algoritmlar va matematik tahlil.","https://mathworks.com"],
-    ["AnyLogic","Modellashtirish","AL","Imitatsion modellashtirish.","Jarayon va navbatlarni modellashtirish.","https://anylogic.com"],
-    ["OpenEMR","Tibbiyot","✚","Tibbiy axborot tizimi.","Elektron bemor kartalarini yuritish.","https://open-emr.org"],
-    ["Medesk","Tibbiyot","ME","Klinika boshqaruv platformasi.","Shifokor qabuli va hisobotlar.","https://medesk.net"]
+
+    ["Moodle","Ta’lim","M",
+    "Onlayn ta’lim platformasi.",
+    "Kurslar, testlar va baholash.",
+    "https://moodle.org"],
+
+    ["Google Classroom","Ta’lim","GC",
+    "Raqamli sinfxona.",
+    "Topshiriqlarni boshqarish.",
+    "https://classroom.google.com"],
+
+    ["Visual Studio","Dasturlash","VS",
+    "Professional dasturlash muhiti.",
+    "C++ va C# loyihalarini yaratish.",
+    "https://visualstudio.microsoft.com"],
+
+    ["PyCharm","Dasturlash","PC",
+    "Python dasturlash muhiti.",
+    "Python kodlarini tahrirlash va sinash.",
+    "https://jetbrains.com/pycharm"],
+
+    ["Excel","Iqtisodiyot","X",
+    "Elektron jadvallar dasturi.",
+    "Moliyaviy hisob-kitoblar.",
+    "https://microsoft.com"],
+
+    ["1C","Iqtisodiyot","1C",
+    "Buxgalteriya dasturi.",
+    "Korxona hisobini yuritish.",
+    "https://1c.com"],
+
+    ["Photoshop","Dizayn","Ps",
+    "Grafik tasvirlar muharriri.",
+    "Fotosurat va bannerlar yaratish.",
+    "https://adobe.com"],
+
+    ["CorelDRAW","Dizayn","CD",
+    "Vektorli grafika dasturi.",
+    "Logotip va reklama loyihalash.",
+    "https://coreldraw.com"],
+
+    ["AutoCAD","Muhandislik","A",
+    "Texnik loyihalash dasturi.",
+    "Bino chizmalarini yaratish.",
+    "https://autodesk.com"],
+
+    ["SolidWorks","Muhandislik","SW",
+    "3D loyihalash tizimi.",
+    "Mexanik detallarni loyihalash.",
+    "https://solidworks.com"],
+
+    ["MATLAB","Modellashtirish","M",
+    "Matematik hisoblash muhiti.",
+    "Algoritmlar va matematik tahlil.",
+    "https://mathworks.com"],
+
+    ["AnyLogic","Modellashtirish","AL",
+    "Imitatsion modellashtirish.",
+    "Jarayon va navbatlarni modellashtirish.",
+    "https://anylogic.com"],
+
+    ["OpenEMR","Tibbiyot","✚",
+    "Tibbiy axborot tizimi.",
+    "Elektron bemor kartalarini yuritish.",
+    "https://open-emr.org"],
+
+    ["Medesk","Tibbiyot","ME",
+    "Klinika boshqaruv platformasi.",
+    "Shifokor qabuli va hisobotlar.",
+    "https://medesk.net"]
+
 ];
 
 let selected = "Barchasi";
@@ -494,13 +585,16 @@ const categories = [
 ];
 
 function renderMenu() {
+
     document.getElementById("menu").innerHTML =
         categories.map(c => `
             <button
                 class="${c === selected ? 'active' : ''}"
                 onclick="selectCategory('${c}')">
+
                 ${icons[c] || (c === "Sevimlilar" ? "⭐" : "▦")}
                 ${c}
+
             </button>
         `).join("");
 }
@@ -512,10 +606,12 @@ function selectCategory(c) {
 }
 
 function render() {
+
     const query = document.getElementById("search")
         .value.toLowerCase();
 
     const result = programs.filter(p => {
+
         const index = programs.indexOf(p);
 
         return p.join(" ").toLowerCase().includes(query)
@@ -536,7 +632,9 @@ function render() {
         favorites.length;
 
     document.getElementById("cards").innerHTML =
+
         result.map(p => {
+
             const index = programs.indexOf(p);
 
             return `
@@ -544,14 +642,17 @@ function render() {
                     style="--accent:${colors[p[1]]}">
 
                     <div class="card-top">
+
                         <div class="logo">${p[2]}</div>
 
                         <button class="favorite
                             ${favorites.includes(index) ? 'saved' : ''}"
-                            aria-label="Sevimlilarga qo‘shish yoki olib tashlash"
                             onclick="toggleFavorite(${index})">
+
                             ${favorites.includes(index) ? "★" : "☆"}
+
                         </button>
+
                     </div>
 
                     <h2>${p[0]}</h2>
@@ -564,15 +665,19 @@ function render() {
 
                     <button class="details"
                         onclick="openDetails(${index})">
+
                         Batafsil ma’lumot
+
                     </button>
 
                 </article>
             `;
+
         }).join("") || "<p>Dastur topilmadi.</p>";
 }
 
 function toggleFavorite(index) {
+
     if (favorites.includes(index)) {
         favorites = favorites.filter(i => i !== index);
     } else {
@@ -587,20 +692,25 @@ function toggleFavorite(index) {
 }
 
 function openDetails(index) {
+
     const p = programs[index];
 
     document.getElementById("modalContent").innerHTML = `
+
         <div class="logo" style="--accent:${colors[p[1]]}">
             ${p[2]}
         </div>
 
         <h2>${p[0]}</h2>
+
         <p>${icons[p[1]]} ${p[1]}</p>
 
         <h3>Dastur haqida</h3>
+
         <p>${p[3]}</p>
 
         <h3>Amaliy qo‘llanilishi</h3>
+
         <p>${p[4]}</p>
 
         <a href="${p[5]}" target="_blank" rel="noopener noreferrer">
@@ -612,6 +722,7 @@ function openDetails(index) {
 }
 
 function changeTheme() {
+
     document.body.classList.toggle("light");
 
     document.getElementById("theme").textContent =
@@ -625,5 +736,6 @@ renderMenu();
 render();
 
 </script>
+
 </body>
 </html>
