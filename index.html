@@ -39,7 +39,7 @@ body {
     position: fixed;
     top: 0;
     bottom: 0;
-    width: 245px;
+    width: 250px;
     background: var(--panel);
     border-right: 1px solid var(--border);
     padding: 25px 18px;
@@ -56,7 +56,7 @@ body {
 
 .sidebar p {
     color: var(--muted);
-    font-size: 13px;
+    font-size: 12px;
 }
 
 button {
@@ -69,7 +69,7 @@ button {
 .menu button {
     width: 100%;
     padding: 14px;
-    margin: 4px 0;
+    margin: 3px 0;
     text-align: left;
     background: transparent;
     color: var(--muted);
@@ -83,7 +83,7 @@ button {
 }
 
 .main {
-    margin-left: 245px;
+    margin-left: 250px;
     padding: 28px;
 }
 
@@ -97,7 +97,7 @@ button {
 #search {
     flex: 1;
     min-width: 0;
-    padding: 16px;
+    padding: 17px;
     border: 1px solid var(--border);
     background: var(--panel);
     color: var(--text);
@@ -105,7 +105,7 @@ button {
     font-size: 16px;
 }
 
-.theme {
+.theme, .reset {
     background: var(--panel);
     color: var(--text);
     padding: 16px;
@@ -115,7 +115,7 @@ button {
 .hero {
     position: relative;
     overflow: hidden;
-    padding: 50px 35px;
+    padding: 55px 35px;
     border-radius: 28px;
     background:
         radial-gradient(circle at 90% 10%, #22d3ee88, transparent 38%),
@@ -152,7 +152,6 @@ button {
     font-weight: bold;
     padding: 14px 24px;
     border-radius: 12px;
-    margin-top: 15px;
 }
 
 .stats {
@@ -185,7 +184,7 @@ button {
 
 #cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(270px,1fr));
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
     gap: 20px;
 }
 
@@ -198,6 +197,8 @@ button {
     padding: 24px;
     transition: .3s;
     animation: appear .5s ease;
+    display: flex;
+    flex-direction: column;
 }
 
 .card::before {
@@ -211,7 +212,7 @@ button {
 }
 
 .card:hover {
-    transform: translateY(-7px);
+    transform: translateY(-5px);
     border-color: var(--accent);
     box-shadow: 0 10px 30px color-mix(in srgb,var(--accent) 20%,transparent);
 }
@@ -230,7 +231,7 @@ button {
     display: grid;
     place-items: center;
     color: white;
-    font-size: 27px;
+    font-size: 25px;
     font-weight: 800;
 }
 
@@ -245,7 +246,7 @@ button {
 }
 
 .tag {
-    display: inline-block;
+    align-self: flex-start;
     background: color-mix(in srgb,var(--accent) 18%,transparent);
     color: var(--text);
     padding: 7px 13px;
@@ -265,6 +266,31 @@ button {
     font-weight: bold;
     width: 100%;
     padding: 13px;
+    margin-top: auto;
+}
+
+.empty {
+    grid-column: 1/-1;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.empty-icon {
+    font-size: 60px;
+}
+
+.empty p {
+    color: var(--muted);
+}
+
+.empty button {
+    background: #7c3aed;
+    color: white;
+    padding: 14px 25px;
+    margin-top: 15px;
 }
 
 .about {
@@ -278,9 +304,7 @@ button {
 
 .university {
     font-size: 16px;
-    font-weight: 700;
     line-height: 2;
-    color: var(--text);
 }
 
 dialog {
@@ -313,6 +337,10 @@ footer {
     text-align: center;
     padding: 30px;
     color: var(--muted);
+}
+
+[hidden] {
+    display: none !important;
 }
 
 @keyframes appear {
@@ -373,26 +401,32 @@ footer {
 
     <p>DIGITAL SOFTWARE PORTFOLIO</p>
 
-    <hr style="border:0;border-top:1px solid var(--border)">
-
     <h3>Yo‘nalishlar</h3>
 
     <div class="menu" id="menu"></div>
 
     <hr style="border:0;border-top:1px solid var(--border)">
 
-    <p>VALIYEV BAXTIYORJON<br>SAMDU · 308-GURUH</p>
+    <p>Valiyev Baxtiyorjon<br>SamDU</p>
 
 </aside>
 
 <main class="main">
 
     <div class="topbar">
-        <input id="search" placeholder="🔍 Dasturlarni qidiring...">
-        <button class="theme" onclick="changeTheme()" id="theme">☀️</button>
+        <input id="search"
+               type="search"
+               placeholder="🔍 Dastur yoki sohani qidiring..."
+               aria-label="Dastur qidirish">
+
+        <button class="reset" onclick="clearSearch()"
+                title="Qidiruvni tozalash">✕</button>
+
+        <button class="theme" onclick="changeTheme()"
+                id="theme">☀️</button>
     </div>
 
-    <section class="hero">
+    <section class="hero" id="hero">
 
         <small>✦ DIGITAL FUTURE</small>
 
@@ -408,15 +442,15 @@ footer {
 
     </section>
 
-    <div class="stats">
+    <div class="stats" id="stats">
 
         <div class="stat">
-            <strong>14</strong>
+            <strong id="totalPrograms">100</strong>
             <span>Dasturiy vosita</span>
         </div>
 
         <div class="stat">
-            <strong>7</strong>
+            <strong id="totalCategories">20</strong>
             <span>Kasbiy yo‘nalish</span>
         </div>
 
@@ -431,7 +465,8 @@ footer {
 
         <h2 id="heading">Barcha dasturlar</h2>
 
-        <p id="count" style="color:var(--muted)"></p>
+        <p id="count" style="color:var(--muted)"
+           aria-live="polite"></p>
 
         <div id="cards"></div>
 
@@ -441,13 +476,12 @@ footer {
 
         <h2>👨‍💻 Loyiha muallifi</h2>
 
-        <h3>VALIYEV BAXTIYORJON</h3>
+        <h3>Valiyev Baxtiyorjon</h3>
 
         <p class="university">
-            SAMARQAND DAVLAT UNIVERSITETI<br>
-            SUN’IY INTELLEKT VA RAQAMLI TEXNOLOGIYALAR INSTITUTI<br>
-            DASTURIY INJINIRING YO‘NALISHI<br>
-            308-GURUH TALABASI
+            Samarqand Davlat Universiteti<br>
+            Sun’iy Intellekt va Raqamli Texnologiyalar Instituti<br>
+            Dasturiy Injiniring yo‘nalishi talabasi
         </p>
 
         <p>
@@ -485,7 +519,20 @@ const colors = {
     "Dizayn": "#db2777",
     "Muhandislik": "#ea580c",
     "Modellashtirish": "#0891b2",
-    "Tibbiyot": "#dc2626"
+    "Tibbiyot": "#dc2626",
+    "Qurilish": "#ca8a04",
+    "Arxitektura": "#9333ea",
+    "Transport": "#0284c7",
+    "Video montaj": "#be185d",
+    "Sun’iy intellekt": "#7c3aed",
+    "Ma’lumotlar tahlili": "#0d9488",
+    "Ma’lumotlar bazasi": "#4f46e5",
+    "Ofis": "#2563eb",
+    "Marketing": "#c2410c",
+    "Veb dizayn": "#9333ea",
+    "Audio": "#db2777",
+    "Geografiya": "#15803d",
+    "Loyiha boshqaruvi": "#475569"
 };
 
 const icons = {
@@ -495,94 +542,244 @@ const icons = {
     "Dizayn": "🎨",
     "Muhandislik": "⚙️",
     "Modellashtirish": "🔬",
-    "Tibbiyot": "🏥"
+    "Tibbiyot": "🏥",
+    "Qurilish": "🏗️",
+    "Arxitektura": "🏛️",
+    "Transport": "🚛",
+    "Video montaj": "🎬",
+    "Sun’iy intellekt": "🤖",
+    "Ma’lumotlar tahlili": "📈",
+    "Ma’lumotlar bazasi": "🗄️",
+    "Ofis": "📄",
+    "Marketing": "📢",
+    "Veb dizayn": "🌐",
+    "Audio": "🎵",
+    "Geografiya": "🌍",
+    "Loyiha boshqaruvi": "📋"
 };
 
-const programs = [
+// Har bir qatorda dastur nomi, tavsifi va rasmiy sayti.
 
-    ["Moodle","Ta’lim","M",
-    "Onlayn ta’lim platformasi.",
-    "Kurslar, testlar va baholash.",
-    "https://moodle.org"],
+const groups = {
 
-    ["Google Classroom","Ta’lim","GC",
-    "Raqamli sinfxona.",
-    "Topshiriqlarni boshqarish.",
-    "https://classroom.google.com"],
+    "Ta’lim": [
+        ["Moodle","Onlayn kurslar va testlar","https://moodle.org"],
+        ["Google Classroom","Topshiriqlarni boshqarish","https://classroom.google.com"],
+        ["Khan Academy","Video darslar va mashqlar","https://khanacademy.org"],
+        ["Duolingo","Xorijiy tillarni o‘rganish","https://duolingo.com"],
+        ["Quizlet","So‘zlar va bilimlarni takrorlash","https://quizlet.com"]
+    ],
 
-    ["Visual Studio","Dasturlash","VS",
-    "Professional dasturlash muhiti.",
-    "C++ va C# loyihalarini yaratish.",
-    "https://visualstudio.microsoft.com"],
+    "Dasturlash": [
+        ["Visual Studio","C++ va C# dasturlash","https://visualstudio.microsoft.com"],
+        ["PyCharm","Python dasturlash muhiti","https://jetbrains.com/pycharm"],
+        ["VS Code","Dastur kodlarini yozish","https://code.visualstudio.com"],
+        ["Eclipse","Java dasturlash muhiti","https://eclipse.org"],
+        ["IntelliJ IDEA","Java va Kotlin loyihalari","https://jetbrains.com/idea"]
+    ],
 
-    ["PyCharm","Dasturlash","PC",
-    "Python dasturlash muhiti.",
-    "Python kodlarini tahrirlash va sinash.",
-    "https://jetbrains.com/pycharm"],
+    "Iqtisodiyot": [
+        ["Excel","Moliyaviy hisob-kitoblar","https://microsoft.com"],
+        ["1C","Buxgalteriya va korxona hisobi","https://1c.com"],
+        ["QuickBooks","Buxgalteriya hisobini yuritish","https://quickbooks.intuit.com"],
+        ["SAP","Korxona resurslarini boshqarish","https://sap.com"],
+        ["Odoo","Savdo va biznes boshqaruvi","https://odoo.com"]
+    ],
 
-    ["Excel","Iqtisodiyot","X",
-    "Elektron jadvallar dasturi.",
-    "Moliyaviy hisob-kitoblar.",
-    "https://microsoft.com"],
+    "Dizayn": [
+        ["Photoshop","Rasmlarni tahrirlash","https://adobe.com"],
+        ["CorelDRAW","Vektorli grafikalar va logotiplar","https://coreldraw.com"],
+        ["Adobe Illustrator","Illustratsiya va vektor dizayn","https://adobe.com"],
+        ["Canva","Poster va taqdimot dizayni","https://canva.com"],
+        ["GIMP","Grafik tasvirlarni tahrirlash","https://gimp.org"]
+    ],
 
-    ["1C","Iqtisodiyot","1C",
-    "Buxgalteriya dasturi.",
-    "Korxona hisobini yuritish.",
-    "https://1c.com"],
+    "Muhandislik": [
+        ["AutoCAD","Texnik va qurilish chizmalari","https://autodesk.com"],
+        ["SolidWorks","Mexanik detallarni 3D loyihalash","https://solidworks.com"],
+        ["Fusion","Muhandislik va 3D modellar","https://autodesk.com"],
+        ["CATIA","Sanoat mahsulotlarini loyihalash","https://3ds.com"],
+        ["FreeCAD","Parametrik 3D loyihalash","https://freecad.org"]
+    ],
 
-    ["Photoshop","Dizayn","Ps",
-    "Grafik tasvirlar muharriri.",
-    "Fotosurat va bannerlar yaratish.",
-    "https://adobe.com"],
+    "Modellashtirish": [
+        ["MATLAB","Matematik hisoblash va tahlil","https://mathworks.com"],
+        ["AnyLogic","Jarayon va navbatlarni modellashtirish","https://anylogic.com"],
+        ["Simulink","Dinamik tizimlarni modellashtirish","https://mathworks.com"],
+        ["Arena","Diskret hodisalarni modellashtirish","https://rockwellautomation.com"],
+        ["FlexSim","Ishlab chiqarish jarayonlarini modellashtirish","https://flexsim.com"]
+    ],
 
-    ["CorelDRAW","Dizayn","CD",
-    "Vektorli grafika dasturi.",
-    "Logotip va reklama loyihalash.",
-    "https://coreldraw.com"],
+    "Tibbiyot": [
+        ["OpenEMR","Elektron bemor kartalari","https://open-emr.org"],
+        ["Medesk","Klinikalar va shifokor qabuli","https://medesk.net"],
+        ["OpenMRS","Tibbiy ma’lumotlarni boshqarish","https://openmrs.org"],
+        ["3D Slicer","Tibbiy tasvirlarni tahlil qilish","https://slicer.org"],
+        ["RadiAnt","Tibbiy DICOM tasvirlarini ko‘rish","https://radiantviewer.com"]
+    ],
 
-    ["AutoCAD","Muhandislik","A",
-    "Texnik loyihalash dasturi.",
-    "Bino chizmalarini yaratish.",
-    "https://autodesk.com"],
+    "Qurilish": [
+        ["Revit","Qurilish va BIM loyihalash","https://autodesk.com"],
+        ["Civil 3D","Yo‘l va infratuzilma loyihalari","https://autodesk.com"],
+        ["Tekla Structures","Qurilish konstruksiyalarini loyihalash","https://tekla.com"],
+        ["ETABS","Bino konstruksiyalarini hisoblash","https://csiamerica.com"],
+        ["SAP2000","Muhandislik konstruksiyalarini tahlil qilish","https://csiamerica.com"]
+    ],
 
-    ["SolidWorks","Muhandislik","SW",
-    "3D loyihalash tizimi.",
-    "Mexanik detallarni loyihalash.",
-    "https://solidworks.com"],
+    "Arxitektura": [
+        ["ArchiCAD","Bino va me’moriy loyihalar","https://graphisoft.com"],
+        ["SketchUp","Bino va interyerning 3D modeli","https://sketchup.com"],
+        ["3ds Max","Uch o‘lchamli vizualizatsiya","https://autodesk.com"],
+        ["Lumion","Arxitektura vizualizatsiyasi","https://lumion.com"],
+        ["Blender","3D model va animatsiyalar","https://blender.org"]
+    ],
 
-    ["MATLAB","Modellashtirish","M",
-    "Matematik hisoblash muhiti.",
-    "Algoritmlar va matematik tahlil.",
-    "https://mathworks.com"],
+    "Transport": [
+        ["SUMO","Yo‘l harakatini modellashtirish","https://eclipse.dev/sumo"],
+        ["PTV Vissim","Transport oqimlarini tahlil qilish","https://ptvgroup.com"],
+        ["Route4Me","Yetkazib berish yo‘nalishlarini rejalashtirish","https://route4me.com"],
+        ["TransCAD","Transport va geografik tahlil","https://caliper.com"],
+        ["Fleetio","Avtomobillar parkini boshqarish","https://fleetio.com"]
+    ],
 
-    ["AnyLogic","Modellashtirish","AL",
-    "Imitatsion modellashtirish.",
-    "Jarayon va navbatlarni modellashtirish.",
-    "https://anylogic.com"],
+    "Video montaj": [
+        ["Premiere Pro","Professional video montaj","https://adobe.com"],
+        ["DaVinci Resolve","Video tahrirlash va rang sozlash","https://blackmagicdesign.com"],
+        ["CapCut","Qisqa videolarni tahrirlash","https://capcut.com"],
+        ["Filmora","Video montaj va effektlar","https://filmora.wondershare.com"],
+        ["Shotcut","Videolarni tahrirlash","https://shotcut.org"]
+    ],
 
-    ["OpenEMR","Tibbiyot","✚",
-    "Tibbiy axborot tizimi.",
-    "Elektron bemor kartalarini yuritish.",
-    "https://open-emr.org"],
+    "Sun’iy intellekt": [
+        ["ChatGPT","Matn bilan ishlash va savol-javob","https://chatgpt.com"],
+        ["Gemini","Sun’iy intellekt yordamchisi","https://gemini.google.com"],
+        ["TensorFlow","Mashinaviy o‘qitish kutubxonasi","https://tensorflow.org"],
+        ["PyTorch","Neyron tarmoqlar yaratish","https://pytorch.org"],
+        ["Keras","Chuqur o‘rganish modellari","https://keras.io"]
+    ],
 
-    ["Medesk","Tibbiyot","ME",
-    "Klinika boshqaruv platformasi.",
-    "Shifokor qabuli va hisobotlar.",
-    "https://medesk.net"]
+    "Ma’lumotlar tahlili": [
+        ["Power BI","Biznes tahlili va diagrammalar","https://powerbi.microsoft.com"],
+        ["Tableau","Ma’lumotlar vizualizatsiyasi","https://tableau.com"],
+        ["Jupyter","Python orqali tahlil va hisoblash","https://jupyter.org"],
+        ["RStudio","Statistik ma’lumotlarni tahlil qilish","https://posit.co"],
+        ["Google Colab","Onlayn Python va ma’lumotlar tahlili","https://colab.research.google.com"]
+    ],
 
-];
+    "Ma’lumotlar bazasi": [
+        ["MySQL","Relyatsion ma’lumotlar bazasi","https://mysql.com"],
+        ["PostgreSQL","SQL ma’lumotlar bazasi","https://postgresql.org"],
+        ["MongoDB","Hujjat shaklidagi ma’lumotlarni saqlash","https://mongodb.com"],
+        ["SQLite","Yengil ma’lumotlar bazasi","https://sqlite.org"],
+        ["SQL Server","Ma’lumotlarni saqlash va boshqarish","https://microsoft.com"]
+    ],
+
+    "Ofis": [
+        ["Microsoft Word","Matnli hujjatlar yaratish","https://microsoft.com"],
+        ["PowerPoint","Taqdimotlar yaratish","https://microsoft.com"],
+        ["Google Docs","Onlayn hujjatlar bilan ishlash","https://docs.google.com"],
+        ["LibreOffice","Ofis hujjatlarini tayyorlash","https://libreoffice.org"],
+        ["WPS Office","Hujjat, jadval va taqdimot","https://wps.com"]
+    ],
+
+    "Marketing": [
+        ["Google Ads","Internet reklamalarini boshqarish","https://ads.google.com"],
+        ["Mailchimp","Elektron pochta marketingi","https://mailchimp.com"],
+        ["HubSpot","Marketing va mijozlar boshqaruvi","https://hubspot.com"],
+        ["Semrush","SEO va marketing tahlili","https://semrush.com"],
+        ["Google Analytics","Sayt tashriflarini tahlil qilish","https://analytics.google.com"]
+    ],
+
+    "Veb dizayn": [
+        ["Figma","Veb interfeys va prototip dizayni","https://figma.com"],
+        ["Webflow","Veb-sayt loyihalash","https://webflow.com"],
+        ["WordPress","Veb-sayt va blog yaratish","https://wordpress.org"],
+        ["Framer","Interaktiv veb dizayn","https://framer.com"],
+        ["Wix","Veb-sayt yaratish platformasi","https://wix.com"]
+    ],
+
+    "Audio": [
+        ["Audacity","Ovoz yozish va tahrirlash","https://audacityteam.org"],
+        ["FL Studio","Musiqa yaratish","https://image-line.com"],
+        ["Ableton Live","Musiqa va audio ishlab chiqish","https://ableton.com"],
+        ["Adobe Audition","Professional audio tahrirlash","https://adobe.com"],
+        ["REAPER","Audio yozish va miks qilish","https://reaper.fm"]
+    ],
+
+    "Geografiya": [
+        ["QGIS","Geografik axborot tizimi","https://qgis.org"],
+        ["ArcGIS","Xaritalar va geografik tahlil","https://esri.com"],
+        ["Google Earth","Yer yuzini virtual o‘rganish","https://earth.google.com"],
+        ["GRASS GIS","Hududiy ma’lumotlarni tahlil qilish","https://grass.osgeo.org"],
+        ["Global Mapper","Geografik ma’lumotlar bilan ishlash","https://bluemarblegeo.com"]
+    ],
+
+    "Loyiha boshqaruvi": [
+        ["Trello","Vazifalar va loyihalarni boshqarish","https://trello.com"],
+        ["Asana","Jamoaviy loyiha boshqaruvi","https://asana.com"],
+        ["Notion","Hujjatlar va vazifalarni tartiblash","https://notion.so"],
+        ["Jira","Dasturiy loyihalarni boshqarish","https://atlassian.com"],
+        ["ClickUp","Vazifalar va jamoaviy ishlar","https://clickup.com"]
+    ]
+};
+
+const keywords = {
+    "Ta’lim": "maktab universitet oquv dars test til",
+    "Dasturlash": "kod dasturchi programming python java cpp",
+    "Iqtisodiyot": "buxgalteriya moliya bank biznes hisob",
+    "Dizayn": "rasm grafik surat logo reklama",
+    "Muhandislik": "qurilish mexanika texnika chizma 3d",
+    "Modellashtirish": "model matematika simulyatsiya navbat",
+    "Tibbiyot": "meditsina shifokor kasalxona klinika",
+    "Qurilish": "bino uy imorat konstruktsiya loyiha",
+    "Arxitektura": "me’morlik qurilish bino interyer",
+    "Transport": "logistika mashina fura yuk avtomobil",
+    "Video montaj": "video kino montaj tahrir",
+    "Sun’iy intellekt": "ai neyron machine learning",
+    "Ma’lumotlar tahlili": "analitika statistika data science",
+    "Ma’lumotlar bazasi": "sql database malumot",
+    "Ofis": "word hujjat prezentatsiya jadval",
+    "Marketing": "reklama savdo seo smm",
+    "Veb dizayn": "web sayt frontend ui ux",
+    "Audio": "musiqa ovoz audio mp3",
+    "Geografiya": "xarita gis yer hudud",
+    "Loyiha boshqaruvi": "project management jamoa vazifa"
+};
+
+const programs = Object.entries(groups).flatMap(
+    ([category, items]) => items.map(item => ({
+        name: item[0],
+        category: category,
+        description: item[1],
+        url: item[2]
+    }))
+);
 
 let selected = "Barchasi";
 
-let favorites = JSON.parse(
-    localStorage.getItem("favorites") || "[]"
-);
+let favorites = [];
+
+try {
+    favorites = JSON.parse(
+        localStorage.getItem("techverseFavorites") || "[]"
+    );
+
+    if (!Array.isArray(favorites)) favorites = [];
+} catch {
+    favorites = [];
+}
 
 const categories = [
     "Barchasi",
-    ...Object.keys(colors),
+    ...Object.keys(groups),
     "Sevimlilar"
 ];
+
+function normalize(text) {
+    return text.toLowerCase()
+        .replace(/[‘’'ʻʼ`]/g, "")
+        .trim();
+}
 
 function renderMenu() {
 
@@ -599,31 +796,56 @@ function renderMenu() {
         `).join("");
 }
 
-function selectCategory(c) {
-    selected = c;
+function selectCategory(category) {
+
+    selected = category;
+
+    document.getElementById("search").value = "";
+
     renderMenu();
     render();
+
+    document.getElementById("catalog").scrollIntoView({
+        behavior: "smooth"
+    });
 }
 
 function render() {
 
-    const query = document.getElementById("search")
-        .value.toLowerCase();
+    const query = normalize(
+        document.getElementById("search").value
+    );
+
+    const searching = query.length > 0;
+
+    document.getElementById("hero").hidden = searching;
+    document.getElementById("stats").hidden = searching;
 
     const result = programs.filter(p => {
 
-        const index = programs.indexOf(p);
-
-        return p.join(" ").toLowerCase().includes(query)
-        && (
-            selected === "Barchasi" ||
-            selected === p[1] ||
-            (selected === "Sevimlilar" && favorites.includes(index))
+        const text = normalize(
+            p.name + " " +
+            p.category + " " +
+            p.description + " " +
+            (keywords[p.category] || "")
         );
+
+        const matchesSearch = query.split(/\s+/)
+            .every(word => text.includes(word));
+
+        const matchesCategory =
+            selected === "Barchasi" ||
+            selected === p.category ||
+            (selected === "Sevimlilar" &&
+             favorites.includes(p.name));
+
+        return matchesSearch && matchesCategory;
     });
 
     document.getElementById("heading").textContent =
-        selected === "Barchasi" ? "Barcha dasturlar" : selected;
+        searching ? "Qidiruv natijalari" :
+        selected === "Barchasi" ? "Barcha dasturlar" :
+        selected;
 
     document.getElementById("count").textContent =
         result.length + " ta dastur topildi";
@@ -631,61 +853,108 @@ function render() {
     document.getElementById("savedCount").textContent =
         favorites.length;
 
-    document.getElementById("cards").innerHTML =
+    document.getElementById("totalPrograms").textContent =
+        programs.length;
 
-        result.map(p => {
+    document.getElementById("totalCategories").textContent =
+        Object.keys(groups).length;
 
-            const index = programs.indexOf(p);
+    const cards = document.getElementById("cards");
 
-            return `
-                <article class="card"
-                    style="--accent:${colors[p[1]]}">
+    if (result.length === 0) {
 
-                    <div class="card-top">
+        cards.innerHTML = `
+            <div class="empty">
 
-                        <div class="logo">${p[2]}</div>
+                <div class="empty-icon">🔍</div>
 
-                        <button class="favorite
-                            ${favorites.includes(index) ? 'saved' : ''}"
-                            onclick="toggleFavorite(${index})">
+                <h2>Ma’lumot topilmadi</h2>
 
-                            ${favorites.includes(index) ? "★" : "☆"}
+                <p>
+                    Kechirasiz, ushbu so‘rov bo‘yicha
+                    katalogimizda ma’lumot mavjud emas.
+                </p>
 
-                        </button>
+                <p>
+                    Boshqa dastur nomi yoki sohani
+                    qidirib ko‘ring.
+                </p>
 
+                <button onclick="clearSearch()">
+                    Barcha dasturlarni ko‘rish
+                </button>
+
+            </div>
+        `;
+
+        return;
+    }
+
+    cards.innerHTML = result.map(p => {
+
+        const index = programs.indexOf(p);
+
+        const initials = p.name.split(" ")
+            .map(w => w[0])
+            .join("")
+            .slice(0,3)
+            .toUpperCase();
+
+        return `
+            <article class="card"
+                style="--accent:${colors[p.category]}">
+
+                <div class="card-top">
+
+                    <div class="logo">
+                        ${initials}
                     </div>
 
-                    <h2>${p[0]}</h2>
+                    <button class="favorite
+                        ${favorites.includes(p.name) ? 'saved' : ''}"
+                        onclick="toggleFavorite(${index})">
 
-                    <span class="tag">
-                        ${icons[p[1]]} ${p[1]}
-                    </span>
-
-                    <p>${p[3]}</p>
-
-                    <button class="details"
-                        onclick="openDetails(${index})">
-
-                        Batafsil ma’lumot
+                        ${favorites.includes(p.name) ? "★" : "☆"}
 
                     </button>
 
-                </article>
-            `;
+                </div>
 
-        }).join("") || "<p>Dastur topilmadi.</p>";
+                <h2>${p.name}</h2>
+
+                <span class="tag">
+                    ${icons[p.category]} ${p.category}
+                </span>
+
+                <p>${p.description}</p>
+
+                <button class="details"
+                    onclick="openDetails(${index})">
+                    Batafsil ma’lumot
+                </button>
+
+            </article>
+        `;
+
+    }).join("");
 }
 
 function toggleFavorite(index) {
 
-    if (favorites.includes(index)) {
-        favorites = favorites.filter(i => i !== index);
+    const name = programs[index].name;
+
+    if (favorites.includes(name)) {
+
+        favorites = favorites.filter(n => n !== name);
+
     } else {
-        favorites.push(index);
+
+        favorites.push(name);
     }
 
     localStorage.setItem(
-        "favorites", JSON.stringify(favorites)
+        "techverseFavorites",
+        JSON.stringify(favorites)
     );
 
     render();
@@ -697,40 +966,71 @@ function openDetails(index) {
 
     document.getElementById("modalContent").innerHTML = `
 
-        <div class="logo" style="--accent:${colors[p[1]]}">
-            ${p[2]}
+        <div class="logo"
+             style="--accent:${colors[p.category]}">
+            ${icons[p.category]}
         </div>
 
-        <h2>${p[0]}</h2>
+        <h2>${p.name}</h2>
 
-        <p>${icons[p[1]]} ${p[1]}</p>
+        <p><b>Soha:</b> ${p.category}</p>
 
-        <h3>Dastur haqida</h3>
+        <h3>Dasturning asosiy vazifasi</h3>
 
-        <p>${p[3]}</p>
+        <p>${p.description}</p>
 
-        <h3>Amaliy qo‘llanilishi</h3>
+        <h3>Rasmiy veb-sayti</h3>
 
-        <p>${p[4]}</p>
-
-        <a href="${p[5]}" target="_blank" rel="noopener noreferrer">
-            Rasmiy saytga tashrif buyurish
+        <a href="${p.url}"
+           target="_blank"
+           rel="noopener noreferrer">
+            ${p.name} rasmiy saytiga o‘tish
         </a>
     `;
 
     document.getElementById("modal").showModal();
 }
 
+function clearSearch() {
+
+    document.getElementById("search").value = "";
+
+    selected = "Barchasi";
+
+    renderMenu();
+    render();
+}
+
 function changeTheme() {
 
     document.body.classList.toggle("light");
 
+    const light = document.body.classList.contains("light");
+
     document.getElementById("theme").textContent =
-        document.body.classList.contains("light") ? "🌙" : "☀️";
+        light ? "🌙" : "☀️";
+
+    localStorage.setItem(
+        "techverseTheme",
+        light ? "light" : "dark"
+    );
+}
+
+if (localStorage.getItem("techverseTheme") === "light") {
+
+    document.body.classList.add("light");
+
+    document.getElementById("theme").textContent = "🌙";
 }
 
 document.getElementById("search")
-    .addEventListener("input", render);
+    .addEventListener("input", () => {
+
+        selected = "Barchasi";
+
+        renderMenu();
+        render();
+    });
 
 renderMenu();
 render();
